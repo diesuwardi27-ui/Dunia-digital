@@ -1,0 +1,364 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --bg: #0a0e1a; --card: #131a2e; --card-hover: #1a2440; --accent: #00e5ff; --accent2: #a855f7; --text: #e8eefc; --muted: #8899bb; --border: #1f2a44; }
+
+body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.7; display: flex; flex-direction: column; min-height: 100vh; }
+.hidden { display: none !important; }
+
+/* =========================================
+   OPENING INTRO (AI ORB 3D)
+========================================= */
+#intro-screen { 
+  position: fixed; inset: 0; background: #05050a; z-index: 9999; 
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; 
+  transition: opacity 1s ease, visibility 1s; overflow: hidden;
+}
+#intro-screen.fade-out { opacity: 0; visibility: hidden; }
+
+/* Animasi Orb */
+.ai-orb-container { position: relative; width: 250px; height: 250px; display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+.ai-orb-core { 
+  width: 100px; height: 100px; border-radius: 50%; 
+  background: radial-gradient(circle at 30% 30%, #00e5ff, #a855f7, #ff6ec7); 
+  box-shadow: 0 0 50px #a855f7, inset 0 0 20px rgba(255,255,255,0.8); 
+  animation: pulse 2s infinite alternate; 
+}
+.ai-orb-ring { 
+  position: absolute; border-radius: 50%; border: 2px solid transparent; 
+  border-top-color: #00e5ff; border-bottom-color: #ff6ec7; 
+  animation: spin 4s linear infinite; 
+}
+.ring1 { width: 150px; height: 150px; animation-duration: 3s; border-left-color: #a855f7; }
+.ring2 { width: 200px; height: 200px; animation-direction: reverse; animation-duration: 5s; border-right-color: #00e5ff; }
+.ring3 { width: 250px; height: 250px; animation-duration: 7s; border-left-color: #ff6ec7; }
+
+@keyframes pulse { 
+  0% { transform: scale(0.95); box-shadow: 0 0 40px #a855f7; } 
+  100% { transform: scale(1.05); box-shadow: 0 0 80px #00e5ff, 0 0 120px #ff6ec7; } 
+}
+@keyframes spin { 
+  0% { transform: rotate(0deg); } 
+  100% { transform: rotate(360deg); } 
+}
+
+/* Konten Intro */
+.intro-content { position: relative; z-index: 1; padding: 20px; opacity: 0; animation: fadeIn 1.5s ease forwards 0.5s; }
+.intro-title { 
+  font-size: clamp(1.8rem, 6vw, 3.5rem); font-weight: 800; line-height: 1.2; 
+  background: linear-gradient(90deg, #00e5ff, #a855f7, #ff6ec7); 
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; 
+  margin-bottom: 15px; 
+}
+.intro-sub { 
+  color: var(--muted); font-size: clamp(0.8rem, 2vw, 1.1rem); letter-spacing: 3px; text-transform: uppercase; 
+  margin-bottom: 40px; 
+}
+.intro-btn { 
+  padding: 12px 25px; font-size: 1rem; font-weight: 700; font-family: inherit; 
+  color: #06101f; background: linear-gradient(90deg, var(--accent), var(--accent2)); 
+  border: none; border-radius: 50px; cursor: pointer; transition: 0.3s; 
+  box-shadow: 0 0 20px rgba(0,229,255,0.4); 
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 0 auto;
+}
+.intro-btn:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(0,229,255,0.8); }
+.rocket-icon { width: 20px; height: 20px; }
+
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* =========================================
+   BACKGROUND GLOW & HEADER
+========================================= */
+.bg-glow { position: fixed; width: 600px; height: 600px; border-radius: 50%; filter: blur(120px); opacity: 0.15; pointer-events: none; z-index: 0; animation: float 15s ease-in-out infinite; }
+.bg-glow.g1 { background: #00e5ff; top: -200px; left: -100px; }
+.bg-glow.g2 { background: #a855f7; bottom: -200px; right: -100px; animation-delay: -7s; }
+@keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(80px, 50px) scale(1.2); } }
+
+header { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(20px); background: rgba(10,14,26,0.85); border-bottom: 1px solid var(--border); padding: 10px 20px; }
+.header-inner { max-width: 1300px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; position: relative; }
+.logo { text-decoration: none; display: flex; align-items: center; }
+.logo-svg { height: 45px; width: auto; display: block; }
+.header-right { display: flex; align-items: center; gap: 15px; }
+.burger-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+.burger-btn:hover { border-color: var(--accent); color: var(--accent); }
+.burger-btn svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+.search-container { margin-top: 30px; display: flex; justify-content: center; position: relative; z-index: 2; }
+.search-box { padding: 12px 20px; border-radius: 50px; border: 1px solid var(--border); background: var(--card); color: var(--text); outline: none; width: 100%; max-width: 500px; transition: 0.3s; font-size: 0.95rem; }
+.search-box:focus { border-color: var(--accent); box-shadow: 0 0 15px rgba(0,229,255,0.2); }
+
+/* =========================================
+   DROPDOWN MENU
+========================================= */
+.dropdown-menu { position: absolute; top: 100%; right: 0; margin-top: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: none; flex-direction: column; gap: 4px; min-width: 250px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); max-height: 70vh; overflow-y: auto; }
+.dropdown-menu.show { display: flex; animation: fadeIn 0.3s ease; }
+.dropdown-menu button { background: transparent; border: none; color: var(--muted); padding: 10px 14px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: 0.2s; display: flex; align-items: center; gap: 10px; font-family: inherit; }
+.dropdown-menu button:hover { background: var(--card-hover); color: var(--text); }
+.dropdown-menu button.active { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #06101f; }
+/* Kunci ukuran SVG di menu */
+.dropdown-menu button svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+/* =========================================
+   HERO & CONTENT
+========================================= */
+.hero { text-align: center; padding: 40px 20px 20px; position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; background: linear-gradient(90deg, #00e5ff, #a855f7, #ff6ec7); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+.hero p { color: var(--muted); font-size: 0.95rem; max-width: 600px; margin: 0 auto; }
+main { flex: 1; max-width: 1300px; margin: 0 auto; padding: 30px 20px 80px; position: relative; z-index: 1; min-height: 50vh; width: 100%; }
+.category { display: none; animation: fadeIn 0.4s ease; }
+.category.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.cat-header { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.cat-header h2 { font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+.cat-header svg { width: 24px; height: 24px; fill: var(--accent); }
+.cat-header p { color: var(--muted); margin-top: 5px; font-size: 0.9rem; }
+
+/* =========================================
+   CARDS
+========================================= */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: all 0.3s; position: relative; overflow: hidden; }
+.card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+.card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--card-hover); box-shadow: 0 8px 20px rgba(0,229,255,0.1); }
+.card:hover::before { transform: scaleX(1); }
+.card .icon-box { width: 40px; height: 40px; border-radius: 10px; background: rgba(0,229,255,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 15px; border: 1px solid rgba(0,229,255,0.2); }
+/* Kunci ukuran SVG di Card */
+.card .icon-box svg { width: 20px; height: 20px; fill: var(--accent); }
+.card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+.card p { color: var(--muted); font-size: 0.85rem; text-align: justify; }
+.no-result { text-align: center; padding: 50px; color: var(--muted); }
+
+/* =========================================
+   FOOTER
+========================================= */
+footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; position: relative; z-index: 1; background: rgba(10,14,26,0.5); backdrop-filter: blur(10px); }
+.social-links { display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; }
+.social-links a { display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); transition: all 0.3s; }
+.social-links a:hover { transform: translateY(-3px); background: var(--card-hover); border-color: var(--accent); }
+/* Kunci ukuran SVG di Sosmed */
+.social-links svg { width: 16px; height: 16px; fill: var(--muted); transition: fill 0.3s; }
+.social-links a:hover svg { fill: var(--accent); }
+
+/* Tambahan indikator SVG audio opening (tanpa tombol kontrol) */
+
+/* Tambahan gaya rating di menu burger; aturan CSS menu yang lama tetap dipertahankan */
+.dropdown-divider { height: 1px; background: var(--border); margin: 7px 4px; flex-shrink: 0; }
+.thanks-menu { padding: 12px; color: var(--text); }
+.thanks-title { font-size: .95rem; font-weight: 800; margin-bottom: 8px; }
+.thanks-note { color: var(--muted); font-size: .8rem; line-height: 1.55; }
+.thanks-prayer { margin-top: 7px; }
+.thanks-footer { margin-top: 9px; color: var(--text); font-size: .76rem; font-weight: 700; }
+
+
+/* ===== Tambahan visual opening bertema bumi, bulan, dan ilmuwan ===== */
+.space-scene {
+  width: min(86vw, 340px); height: 300px; position: relative;
+  margin: 0 auto 22px; isolation: isolate;
+}
+.space-stars, .space-stars::before, .space-stars::after {
+  position: absolute; inset: 0; content: ""; pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 83% 14%, #00e5ff 98%, transparent),
+    radial-gradient(2px 2px at 72% 72%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 20% 78%, #ff9bdd 98%, transparent),
+    radial-gradient(1px 1px at 48% 8%, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 92% 48%, #fff 98%, transparent);
+  animation: starTwinkle 3s ease-in-out infinite alternate;
+}
+.space-stars::before { transform: translate(9px, 13px) scale(.85); opacity: .65; }
+.space-stars::after { transform: translate(-12px, -8px) scale(.7); opacity: .5; }
+@keyframes starTwinkle { from { opacity: .45; } to { opacity: 1; } }
+.orbit {
+  position: absolute; left: 50%; top: 48%; border: 1px solid rgba(0,229,255,.42);
+  border-radius: 50%; transform: translate(-50%,-50%) rotate(-22deg);
+}
+.orbit-one { width: 285px; height: 170px; }
+.orbit-two { width: 325px; height: 225px; border-color: rgba(255,110,199,.32); transform: translate(-50%,-50%) rotate(34deg); }
+.earth {
+  position: absolute; width: 142px; height: 142px; left: 50%; top: 46%;
+  transform: translate(-50%,-50%); border-radius: 50%; overflow: hidden;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255,255,255,.65), transparent 13%),
+    radial-gradient(circle at 68% 75%, #0756a8, transparent 42%),
+    linear-gradient(135deg,#20d5f4 0%,#1266bc 48%,#081c61 100%);
+  box-shadow: 0 0 28px rgba(0,190,255,.55), inset -17px -12px 25px rgba(0,0,30,.6), inset 8px 5px 18px rgba(255,255,255,.22);
+  animation: earthFloat 5s ease-in-out infinite;
+}
+.continent { position:absolute; display:block; background:linear-gradient(135deg,#62e7a0,#168b73); opacity:.95; filter:drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+.continent-one { width:48px;height:62px;left:25px;top:19px;border-radius:55% 35% 50% 40%;transform:rotate(25deg);clip-path:polygon(20% 0,80% 8%,100% 35%,72% 55%,85% 82%,48% 100%,30% 72%,0 48%); }
+.continent-two { width:55px;height:42px;right:8px;top:63px;border-radius:45%;transform:rotate(-20deg);clip-path:polygon(10% 0,75% 8%,100% 45%,70% 100%,35% 80%,0 50%); }
+.continent-three { width:28px;height:34px;left:55px;bottom:5px;border-radius:50%;transform:rotate(15deg); }
+.earth-cloud { position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.12) 48%,transparent 57%); }
+.moon {
+  position:absolute; width:52px;height:52px;right:22px;top:31px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff,#c7cbd8 52%,#777f99);
+  box-shadow:0 0 20px rgba(210,220,255,.35),inset -8px -6px 12px rgba(30,35,60,.28);
+  animation: moonFloat 4.5s ease-in-out infinite;
+}
+.moon i,.moon b,.moon em { position:absolute;display:block;border-radius:50%;background:rgba(100,108,130,.22); }
+.moon i { width:10px;height:8px;left:12px;top:14px; }.moon b {width:7px;height:7px;right:9px;top:27px}.moon em {width:5px;height:5px;left:28px;top:9px}
+.mini-planet { position:absolute;left:18px;top:80px;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#f04d92);box-shadow:0 0 15px rgba(255,110,150,.65); }
+.scientist-figure { position:absolute;left:8px;bottom:13px;width:52px;height:76px;filter:drop-shadow(0 0 8px rgba(0,229,255,.25)); }
+.scientist-head {position:absolute;left:17px;top:3px;width:17px;height:19px;border-radius:50%;background:#d9b8a2;border:2px solid #a9d7e8}
+.scientist-body {position:absolute;left:9px;top:22px;width:34px;height:43px;border-radius:13px 13px 5px 5px;background:linear-gradient(135deg,#dceeff,#7189b9);border:2px solid #9eeeff}
+.telescope {position:absolute;left:29px;top:28px;width:39px;height:7px;border-radius:5px;background:#a9eaff;transform:rotate(-35deg);transform-origin:left center;box-shadow:0 0 8px #00e5ff}
+.space-label {position:absolute;font-size:8px;letter-spacing:2px;color:#9bb8d8;font-weight:700;text-shadow:0 0 8px #00e5ff}
+.label-earth {left:calc(50% - 25px);bottom:7px}.label-moon {right:15px;top:88px}
+@keyframes earthFloat { 0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-7px)} }
+@keyframes moonFloat { 0%,100%{transform:translateY(0)}50%{transform:translateY(7px)} }
+
+/* Tambahan kecil untuk Contacts Owner; aturan menu lama tetap utuh */
+.owner-contact-menu { padding: 8px 12px 10px; color: var(--text); }
+.owner-contact-title { font-size: .9rem; font-weight: 700; }
+.owner-contact-note, .owner-contact-pending { color: var(--muted); font-size: .76rem; }
+.owner-contact-pending { margin-top: 4px; }
+
+
+/* ===== Upgrade animasi opening: lebih hidup dan banyak gerakan ===== */
+.space-scene { perspective: 700px; }
+.space-stars { animation: starDrift 18s linear infinite, starTwinkle 2.2s ease-in-out infinite alternate; }
+.space-stars::before { animation: starLayerA 24s linear infinite; }
+.space-stars::after { animation: starLayerB 30s linear infinite; }
+@keyframes starDrift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-18px,12px,0); } }
+@keyframes starLayerA { from { transform: translate(9px,13px) scale(.85) rotate(0deg); } to { transform: translate(-16px,-10px) scale(.95) rotate(18deg); } }
+@keyframes starLayerB { from { transform: translate(-12px,-8px) scale(.7); } to { transform: translate(15px,18px) scale(.9); } }
+
+.orbit-one { animation: orbitSpinOne 13s linear infinite; }
+.orbit-two { animation: orbitSpinTwo 19s linear infinite reverse; }
+@keyframes orbitSpinOne {
+  from { transform: translate(-50%,-50%) rotate(-22deg); }
+  to { transform: translate(-50%,-50%) rotate(338deg); }
+}
+@keyframes orbitSpinTwo {
+  from { transform: translate(-50%,-50%) rotate(34deg); }
+  to { transform: translate(-50%,-50%) rotate(394deg); }
+}
+
+.earth {
+  animation: earthActive 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+@keyframes earthActive {
+  0%,100% { transform: translate(-50%,-50%) translateY(0) rotate(-5deg) scale(1); }
+  25% { transform: translate(-50%,-50%) translateY(-10px) rotate(3deg) scale(1.035); }
+  50% { transform: translate(-50%,-50%) translateY(-3px) rotate(8deg) scale(1.015); }
+  75% { transform: translate(-50%,-50%) translateY(7px) rotate(1deg) scale(.99); }
+}
+.continent-one { animation: continentShift 9s ease-in-out infinite alternate; }
+.continent-two { animation: continentShift 7s ease-in-out infinite alternate-reverse; }
+@keyframes continentShift { from { transform: translateX(-3px) rotate(18deg); } to { transform: translateX(5px) rotate(32deg); } }
+
+.moon {
+  animation: moonOrbit 8s ease-in-out infinite;
+  transform-origin: -105px 105px;
+}
+@keyframes moonOrbit {
+  0% { transform: translate(0,0) scale(1); }
+  25% { transform: translate(-24px,12px) scale(.92); }
+  50% { transform: translate(-42px,37px) scale(.84); }
+  75% { transform: translate(-17px,52px) scale(.93); }
+  100% { transform: translate(0,0) scale(1); }
+}
+.mini-planet { animation: miniPlanetPath 6s ease-in-out infinite; }
+@keyframes miniPlanetPath {
+  0%,100% { transform: translate(0,0) scale(1); }
+  30% { transform: translate(24px,-19px) scale(1.18); }
+  65% { transform: translate(42px,8px) scale(.82); }
+}
+.scientist-figure { animation: scientistFloat 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.telescope { animation: telescopeScan 2.8s ease-in-out infinite alternate; }
+@keyframes scientistFloat {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+@keyframes telescopeScan {
+  from { transform: rotate(-43deg); }
+  to { transform: rotate(-25deg); }
+}
+.space-label { animation: labelPulse 2.5s ease-in-out infinite; }
+@keyframes labelPulse { 0%,100% { opacity:.45; } 50% { opacity:1; text-shadow:0 0 12px #00e5ff; } }
+
+/* Kilatan komet melintas sesekali di belakang planet */
+.space-scene::after {
+  content: ""; position: absolute; z-index: -1; left: -15%; top: 18%;
+  width: 62px; height: 2px; border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #dffaff, #00e5ff, transparent);
+  box-shadow: 0 0 9px #00e5ff, 0 0 18px rgba(0,229,255,.6);
+  transform: rotate(-28deg); opacity: 0;
+  animation: cometFlight 6.5s ease-in-out infinite;
+}
+@keyframes cometFlight {
+  0%,62% { opacity:0; transform:translate(-25px,30px) rotate(-28deg); }
+  68% { opacity:1; }
+  83% { opacity:.8; transform:translate(310px,-105px) rotate(-28deg); }
+  84%,100% { opacity:0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .space-scene *, .space-scene::after { animation-duration: 20s !important; }
+}
+
+
+/* ===== Opening Knowledge Universe: semua kategori ilmu hadir mengorbit ===== */
+.space-scene { width:min(92vw,370px); height:340px; margin-bottom:12px; }
+.knowledge-orbit {
+  position:absolute; inset:0; z-index:5; pointer-events:none;
+  animation: knowledgeRotation 38s linear infinite;
+}
+@keyframes knowledgeRotation { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+.knowledge-node {
+  position:absolute; width:66px; min-height:48px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:1px; padding:4px 3px;
+  border:1px solid rgba(100,220,255,.42); border-radius:12px;
+  background:linear-gradient(145deg,rgba(9,24,55,.88),rgba(34,18,67,.78));
+  box-shadow:0 0 13px rgba(0,210,255,.18), inset 0 0 10px rgba(150,100,255,.12);
+  backdrop-filter:blur(5px);
+  animation: nodeBob 3.2s ease-in-out infinite alternate;
+}
+.knowledge-node b { font-size:20px; line-height:22px; color:#c9f8ff; text-shadow:0 0 9px #00dfff; }
+.knowledge-node small { font-size:7px; line-height:9px; letter-spacing:.7px; color:#dceaff; font-weight:800; white-space:nowrap; }
+@keyframes nodeBob { from { margin-top:-5px; filter:brightness(.85); } to { margin-top:6px; filter:brightness(1.3); } }
+.node-history { left:2%; top:15%; animation-delay:-.3s; }
+.node-physics { right:1%; top:12%; animation-delay:-1.1s; }
+.node-math { left:-1%; top:43%; animation-delay:-1.8s; }
+.node-astro { right:-1%; top:42%; animation-delay:-.7s; }
+.node-weather { left:5%; bottom:13%; animation-delay:-2.2s; }
+.node-continent { right:5%; bottom:13%; animation-delay:-1.4s; }
+.node-ipa { left:28%; top:0; animation-delay:-.9s; }
+.node-ips { right:27%; bottom:0; animation-delay:-2.6s; }
+.node-scientist { left:42%; bottom:1%; animation-delay:-1.7s; }
+.intro-sub { line-height:1.9; }
+@media (max-width:380px) {
+  .space-scene { transform:scale(.91); transform-origin:top center; margin-bottom:-12px; }
+  .knowledge-node { width:58px; }
+  .knowledge-node small { font-size:6px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .knowledge-orbit { animation-duration:120s; }
+  .knowledge-node { animation-duration:8s; }
+}
+
+/* Ikon kategori menggunakan SVG vektor, bukan emoji */
+.knowledge-node b { display:flex; align-items:center; justify-content:center; width:24px; height:24px; color:#c9f8ff; }
+.knowledge-node b svg { display:block; width:22px; height:22px; overflow:visible; filter:drop-shadow(0 0 5px #00dfff); }
+
+
+/* Contacts Owner dan donasi DANA di menu burger */
+.owner-contact-menu, .donation-menu { padding: 9px 12px 11px; color: var(--text); }
+.owner-contact-title, .donation-title { font-size: .9rem; font-weight: 800; }
+.owner-contact-note, .donation-note, .donation-thanks { color: var(--muted); font-size: .74rem; line-height: 1.5; margin-top: 3px; }
+.owner-action { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; box-sizing: border-box; margin-top: 9px; padding: 10px 11px; border-radius: 9px; text-decoration: none; font-size: .78rem; font-weight: 800; transition: transform .2s, filter .2s; }
+.owner-action:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.owner-action svg { width: 18px; height: 18px; flex: 0 0 18px; fill: currentColor; }
+.whatsapp-action { background: rgba(37,211,102,.13); border: 1px solid rgba(37,211,102,.35); color: #32d477; }
+.donation-heading { display: flex; align-items: center; gap: 9px; }
+.dana-logo { width: 112px; height: 32px; flex: 0 0 112px; display: block; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0,140,235,.16)); }
+.donation-note { margin-top: 7px; }
+.donation-number { margin-top: 8px; color: var(--muted); font-size: .78rem; }
+.donation-number strong { color: var(--text); letter-spacing: .4px; }
+.dana-action { background: rgba(17,142,234,.13); border: 1px solid rgba(17,142,234,.35); color: #39a9ff; }
+.dana-action svg { fill: none; }
+.copy-dana-btn { width: 100%; margin-top: 7px; justify-content: center !important; border: 1px solid var(--border) !important; color: var(--text) !important; font-size: .75rem !important; }
+.donation-thanks { text-align: center; margin-top: 7px; font-style: italic; }
